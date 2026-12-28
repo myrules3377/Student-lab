@@ -77,9 +77,18 @@ class MainActivity : ComponentActivity() {
         }
         setContent {
             MaterialTheme(colorScheme = darkColorScheme(primary = Cyan, secondary = Gold, background = Ink, surface = Panel)) {
-                Dashboard(networks, scanMessage, { wifi.isWifiEnabled }, scanBusy, ::requestScanPermissions)
+                Dashboard(networks, scanMessage, { wifi.isWifiEnabled }, scanBusy, ::requestScanPermissions, ::shareReport)
             }
         }
+    }
+
+    private fun shareReport(report: String) {
+        val send = Intent(Intent.ACTION_SEND).apply {
+            type = "text/plain"
+            putExtra(Intent.EXTRA_SUBJECT, "WiFi Lab Educational Security Report")
+            putExtra(Intent.EXTRA_TEXT, report)
+        }
+        startActivity(Intent.createChooser(send, "Share educational report"))
     }
 
     private fun requestScanPermissions() {
@@ -247,6 +256,30 @@ private fun Dashboard(
             }
         }
         Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(8.dp))
+        OutlinedButton(
+            onClick = {
+                val report = buildString {
+                    appendLine("WIFI LAB SECURITY TESTER — EDUCATIONAL REPORT")
+                    appendLine("Generated: " + java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss", java.util.Locale.US).format(java.util.Date()))
+                    appendLine("Nearby networks observed: ${networks.size}")
+                    appendLine()
+                    networks.forEachIndexed { index, n ->
+                        appendLine("${index + 1}. ${n.name}")
+                        appendLine("   Advertised security: ${n.security}")
+                        appendLine("   Signal: ${n.signal} dBm")
+                        appendLine("   Note: broadcast information only; password not known or tested.")
+                    }
+                    appendLine()
+                    appendLine("Selected network: ${selected?.name ?: "None"}")
+                    appendLine("Simulation: local synthetic demo only; no real access point authentication or connection.")
+                    appendLine("Recommendations: use WPA2-AES or WPA3, a long unique passphrase, updated router firmware, and disable WPS if not needed.")
+                    appendLine("This report does not contain Wi-Fi passwords.")
+                }
+                onExport(report)
+            },
+            modifier = Modifier.fillMaxWidth()
+        ) { Text("Export educational report") }
         Text("Security note: WPA2/WPA3 are modern protections. Avoid obsolete WEP and open networks for sensitive activity.", color = Color.LightGray, fontSize = 10.sp)
     }
 }
