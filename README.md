@@ -17,11 +17,12 @@ Android learning app for inspecting nearby Wi-Fi networks' broadcast security in
 - Display sample progress, count, elapsed time and a clearly marked simulated match.
 - The selected access point is displayed for learning context only; the simulation never uses it as a verifier.
 
-## Phase 3 — Quality and Release
-- Test on physical Android devices and supported OS versions.
-- Review scan behavior and accessibility on different manufacturers.
-- Add an exportable educational security report and further UI polish.
-- Verify the release APK and GitHub Actions artifact.
+## Phase 3 — Institute Demonstration Mode (implemented; verification pending)
+- Keep the live nearby Wi-Fi scan read-only: show visible network names, signal levels and advertised security types.
+- Select a network as the subject of the classroom explanation; selection does not authorize or initiate a connection.
+- Run the existing local synthetic password-lab simulation on the phone, clearly labelled as simulated and unrelated to the selected access point.
+- Export a shareable plain-text educational report containing observed broadcast details, selected network, simulation limitations and router-hardening recommendations.
+- Physical-device QA, accessibility review and successful APK artifact verification remain pending.
 
 ## Safety and technical limits
 Android Wi-Fi scan results expose broadcast information such as SSID, signal level and advertised security capabilities; they do not reveal the network password. This app does not send password guesses to access points, perform authentication attempts, bypass security or automatically connect using guessed credentials. The generated demo token is not a Wi-Fi password and cannot connect to any network. For a forgotten router password, use the router owner's official recovery/reset process or ask the network administrator.
