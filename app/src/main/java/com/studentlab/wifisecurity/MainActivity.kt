@@ -153,7 +153,8 @@ private fun Dashboard(
     scanMessage: String,
     wifiOn: () -> Boolean,
     scanBusy: Boolean,
-    onScan: () -> Unit
+    onScan: () -> Unit,
+    onExport: (String) -> Unit
 ) {
     var selected by remember { mutableStateOf<NetworkInfo?>(null) }
     var running by remember { mutableStateOf(false) }
@@ -255,7 +256,6 @@ private fun Dashboard(
                 }
             }
         }
-        Spacer(Modifier.height(8.dp))
         Spacer(Modifier.height(8.dp))
         OutlinedButton(
             onClick = {
